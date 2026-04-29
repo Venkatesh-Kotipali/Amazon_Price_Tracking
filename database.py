@@ -1,5 +1,6 @@
 import psycopg2
 
+
 def connect():
     return psycopg2.connect(
         database="price_db",
@@ -8,7 +9,7 @@ def connect():
         host="localhost",
         port="5432"
     )
-
+ print("connnection success")
 def insert_data(name, price):
     conn = connect()
     cur = conn.cursor()
@@ -33,5 +34,5 @@ def get_last_price(name):
 
     result = cur.fetchone()
     conn.close()
-
+ 
     return result[0] if result else None
